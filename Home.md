@@ -1,6 +1,78 @@
-# Welcome
+# lang-simple Project Overview
 
-Welcome to the lang-simple wiki!
+This project is a completely pedestrian excercise in parsing and semantics.
 
-Try the [other](./Other) page.
+The *simple* language that is used as the target for the excercise is inspired by the SIMPLE language introduced and informally described in the second chapter of [Tom Stuart's book *Understanding Computation*](http://shop.oreilly.com/product/0636920025481.do).
+
+At the moment, the language looks something like C, but lacks functions, type definitions, comments, and many statements and operators that one would expect in a fully formed language.
+
+Simple has variables, numbers, and booleans. It has assignment statements, if-else statements, and while statements. It has arithmetic expressions, logical and, logical or and logical not. It has greater than and less than conditionals.
+
+As simple program to calculate &phi;, the [golden ratio][phi].
+
+```
+phi = 0
+x0 = 0
+x1 = 4567
+x2 = 7654
+i = 0
+limit = 12
+while (i < limit)
+{
+  x0 = x1
+  x1 = x2
+  x2 = x1 + x0
+  phi = x2 / x1
+}
+```
+
+To compile and execute the program using lang-simple, I can use a Python script like this:
+
+```python
+from pypeg2 import parse
+import parsing.parsing_simple as p
+
+import sys
+import io
+
+# Load the source file
+#
+fn = sys.argv[1]
+src = None
+with open(fn, "r", encoding="utf-8") as f:
+    src = f.read()
+
+# Parse and compile the program
+#
+ast = parse(src, p.Program)
+smpl = ast.to_simple()
+
+# Execute the program
+#
+env = dict([])
+env2 = smpl.evaluate(env)
+
+# Print the result
+#
+print("phi is approximately {0}".format(env2['phi']))
+```
+
+and put the program source code in a file `example.simple` and run it with the following bash script:
+
+```bash
+#! /bin/bash
+#
+export PYTHONPATH=`pwd`/src
+python -i do.py example.simple
+```
+
+If I do that, I get this result:
+
+```
+phi is approximately 1.6180339887551451
+```
+
+You can read more details about the [language specifications](./LangSpec) as currently implemented.
+
+[phi]: https://en.wikipedia.org/wiki/Golden_ratio
 
