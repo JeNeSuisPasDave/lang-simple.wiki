@@ -11,18 +11,19 @@ Simple has variables, numbers, and booleans. It has assignment statements, if-el
 As simple program to calculate &phi;, the [golden ratio][phi].
 
 ```
-phi = 0
-x0 = 0
-x1 = 4567
-x2 = 7654
-i = 0
-limit = 12
+phi = 0;
+x0 = 0;
+x1 = 4567;
+x2 = 7654;
+i = 0;
+limit = 24;
 while (i < limit)
 {
-  x0 = x1
-  x1 = x2
-  x2 = x1 + x0
-  phi = x2 / x1
+  i = i + 1;
+  x0 = x1;
+  x1 = x2;
+  x2 = x1 + x0;
+  phi = x2 / x1;
 }
 ```
 
