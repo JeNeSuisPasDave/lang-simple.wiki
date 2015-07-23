@@ -2,5 +2,5 @@
 
 Welcome to the lang-simple wiki!
 
-Try the [other](./Other.md) page.
+Try the [other](./Other) page.
 
